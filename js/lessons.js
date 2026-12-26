@@ -1,156 +1,150 @@
 /* Lessons. A part is either HTML text or { ex: exercise id }. */
 window.LESSONS = [
-  { id: 'what-is-osint', title: 'What OSINT is', mins: 4, goal: 'Explain OSINT in one sentence, and tell it apart from hacking.',
-    parts: [`<h2>Finding answers in open information</h2>
-<p><b>OSINT</b> is short for <b>open-source intelligence</b>. It means collecting information that anyone can legally see, checking it, and using it to answer a question.</p>
-<p>“Open source” here has nothing to do with open-source software. It means the <em>source of the information</em> is open: news, maps, public registers, company reports, websites, photos and public posts.</p>
-<p>The last word matters most. A pile of links is only information. It becomes intelligence when you have <b>checked it</b> and can say <b>what it means</b>.</p>
+  { id: 'what-is-osint', title: 'What security OSINT is', mins: 4, goal: 'Explain how attackers and defenders use the same public information.',
+    parts: [`<h2>See yourself from the outside</h2>
+<p><b>OSINT</b> is short for <b>open-source intelligence</b>: answers built from information that anyone can legally see. “Open source” means the <em>source</em> is open. It has nothing to do with open-source software.</p>
+<p>Before an attack, criminals often study a target from the outside. Which websites does it have? Which software? Which old server did everyone forget? This is called <b>reconnaissance</b>, or <b>recon</b>.</p>
+<p>Defenders can do the same research <b>first</b>, and close the gaps. That is what you will learn here.</p>
 <h2>Who uses it</h2>
-<ul class="who"><li><b>Journalists</b> confirm where and when a video was filmed.</li><li><b>Fact-checkers</b> trace a claim to where it began.</li><li><b>Researchers</b> follow events they cannot visit.</li><li><b>Security teams</b> find out what their own organisation shows to the world.</li><li><b>You</b> can check a shop, a job offer or a shocking photo.</li></ul>
-<h2>Where the line is</h2>
-<p>If you need to guess a password, trick someone or get past a barrier, it is no longer open-source research.</p>`, { ex: 'osint-or-not' }],
-    take: ['Open means anyone can legally see it.', 'Collecting is only half the job. Checking is the other half.', 'No passwords, no tricks, no break-ins.'],
+<ul><li><b>Security teams</b> find what their own company shows to the world.</li><li><b>Penetration testers</b> plan a test that a company has ordered.</li><li><b>Threat analysts</b> follow phishing sites and criminal groups.</li><li><b>Bug bounty hunters</b> report flaws to companies that invite them to look.</li></ul>
+<h2>Passive and active</h2>
+<div class="pair"><div><h3>Passive</h3><p>You read what others have already collected: public logs, archives, search engines. The target’s systems do not notice you.</p></div><div><h3>Active</h3><p>You send something to the target’s systems, such as a port scan. This needs permission.</p></div></div>
+<p>This course stays <b>passive</b>.</p>`, { ex: 'osint-or-not' }],
+    take: ['Attackers look first, so defenders should too.', 'Passive means you read. Active means you touch.', 'No passwords, no tricks, no break-ins.'],
     quiz: [
-      { q: 'What makes information “open source”?', choices: ['It is free of mistakes', 'Anyone can legally get it', 'It was made with free software'], a: 1, hint: 'Think about access, not quality.', why: 'Open describes access. Open information can still be wrong, which is why you check it.' },
-      { q: 'You have saved 40 links about a topic. What is missing before it is intelligence?', choices: ['More links', 'Checking them and working out what they mean', 'A secret source'], a: 1, hint: 'More is not the same as better.', why: 'Checked and explained information helps someone decide. A list of links does not.' }
+      { q: 'Why should a company do OSINT on itself?', choices: ['To see and fix what attackers could find', 'To spy on its staff', 'To replace its firewall'], a: 0, hint: 'Who else is looking?', why: 'You can only protect what you know about.' },
+      { q: 'Which of these is active?', choices: ['Reading a certificate log', 'Scanning a server’s ports', 'Looking at an archived page'], a: 1, hint: 'Which one sends traffic to the target?', why: 'A scan touches the target’s systems, so it needs permission.' }
     ] },
 
-  { id: 'law-and-ethics', title: 'Law, ethics and privacy', mins: 5, goal: 'Decide whether a piece of research is fair before you start.',
-    parts: [`<h2>“I can” is not “I should”</h2>
-<p>This lesson comes early on purpose. The skills in this course can protect people, and they can hurt people. The difference is what you choose to do.</p>
-<h2>Four questions before you start</h2>
-<ol class="steps"><li><b>Why?</b> Is there a fair reason, such as checking a public claim or protecting someone from fraud?</li><li><b>Who?</b> Is it about an organisation, an event or a public role? If it is about a private person, the answer is almost always to leave it.</li><li><b>How little?</b> What is the smallest amount of personal information you need? Collect only that.</li><li><b>What if?</b> Could someone be hurt if you are wrong, or if your notes leak?</li></ol>
-<h2>The law in short</h2>
-<p>Laws differ from country to country, but these ideas are common:</p>
-<ul><li>Getting into an account or system without permission is a crime in many countries.</li><li>Personal data can be protected even when it is public. In the European Union, for example, the GDPR covers it.</li><li>Stalking, harassment and threats are crimes, and collecting details about someone can be part of them.</li><li>Photos and texts have copyright. Seeing them is not the same as being allowed to publish them.</li><li>Websites have terms of use. Read them before you collect a lot of data.</li></ul>
-<p class="note">Working for a company, school or newsroom? Ask who gives legal advice there before you start. This course cannot replace that.</p>`, { ex: 'go-or-stop' }, `<h2>Lines this course does not cross</h2>
-<p>We do not teach how to find where a private person lives, how to identify strangers, or how to get into accounts. If someone asks you to do that, say no. If you think a person is in danger, contact the emergency services.</p>`],
-    take: ['Have a fair reason before you search.', 'Collect as little personal data as you can.', 'Public does not mean harmless, or free to share.'],
+  { id: 'law-and-scope', title: 'Law, scope and permission', mins: 5, goal: 'Know what you may do, and when to stop.',
+    parts: [`<h2>Permission is what makes it legal</h2>
+<p>Security work and crime can use the same tools. The difference is <b>permission from the owner, in writing</b>. The document that says what you may do is called the <b>scope</b>.</p>
+<p>A good scope names:</p>
+<ul><li><b>What:</b> which domains and systems</li><li><b>How:</b> which methods are allowed and which are not</li><li><b>When:</b> the start and end date</li><li><b>Who:</b> the person to call if you find something serious</li></ul>`, { ex: 'scope-check' }, `<h2>The law in short</h2>
+<ul><li>Getting into a system without permission is a crime in many countries, even if you break nothing and even if the door was open.</li><li>In some countries scanning can cause legal trouble too.</li><li>Names, email addresses and leaked data are personal data. Privacy laws such as the GDPR can apply, even when the data is public.</li><li>Buying or keeping stolen data can be a crime.</li></ul>
+<h2>Practise legally</h2>
+<p>Use your <b>own</b> domain, training sites made for this, or a <b>bug bounty</b> program, where a company publishes rules and invites people to look. Read the rules before you start.</p>
+<p class="note"><b>Systems, not people.</b> This course looks at companies’ systems. Do not collect private details about staff, and never help anyone to find or follow a person. Laws differ between countries, and this is not legal advice.</p>`],
+    take: ['Get permission in writing first.', 'If it is not in scope, ask.', 'Found a way in? Report it, and do not use it.'],
     quiz: [
-      { q: 'A person’s old address is visible on a public page. You are checking a claim about a company. What do you do with the address?', choices: ['Save it, it may be useful', 'Leave it out of your notes', 'Post it as proof'], a: 1, hint: 'Which question are you answering?', why: 'It does not help with your question and could harm someone. Do not collect what you do not need.' },
-      { q: 'Which project has the fairest reason?', choices: ['Checking whether a charity is on the official register', 'Finding out who your neighbour is dating', 'Identifying a stranger from a train photo'], a: 0, hint: 'Which one is about a public role and not a private life?', why: 'The register exists for exactly this check, and it protects people who want to give money.' }
+      { q: 'A server has no password at all. May you look around inside?', choices: ['Yes, it is open', 'No, not without permission', 'Yes, if you tell them later'], a: 1, hint: 'Does an unlocked house belong to everyone?', why: 'An open door is not an invitation. Report it and stay out.' },
+      { q: 'You have no company to practise on. What is a legal choice?', choices: ['A random small shop', 'A bug bounty program, within its rules', 'Your school, as a surprise'], a: 1, hint: 'Who has invited you?', why: 'These companies have given permission in public, with clear limits.' }
     ] },
 
-  { id: 'stay-safe', title: 'Staying safe while you research', mins: 5, goal: 'Set up a simple, safe way to work.',
-    parts: [`<h2>Look after your device</h2>
-<ul><li>Keep your system and browser up to date.</li><li>Use a password manager and two-step sign-in, first of all for your email.</li><li>Do not open files you do not trust. You can often read about a file without opening it.</li></ul>
-<h2>Keep research apart from your life</h2>
-<p>Make a separate <b>browser profile</b> for research. It has its own bookmarks and history, and it is not signed in to your personal accounts. That way you will not “like” a post by accident or mix up private and research notes.</p>
-<p>A separate profile does not make you invisible. Websites still see your internet address. Follow the rules of the sites you use, and do not contact people under a false name.</p>
-<h2>Think before you upload</h2>
-<p>Free online tools often keep, and sometimes publish, what you give them. Never upload private photos, customer lists or confidential files to one.</p>
-<h2>Look after yourself</h2>
-<p>Some research means looking at accidents, violence or hate. That can affect anyone.</p>
-<ul><li>Turn off autoplay and sound, and keep pictures small.</li><li>Take breaks, and do not do this work late at night.</li><li>Look once, write it down, and do not look again without a reason.</li><li>Talk to someone. Stopping is always allowed.</li></ul>`, { ex: 'safe-setup' }, `<h2>Check your own footprint</h2>
-<p>The best person to practise on is you. Our checklist shows what others can see about you, and how to reduce it.</p><p><a class="btn" href="#/footprint">Open the footprint checklist</a></p>`],
-    take: ['Use a separate browser profile.', 'Never upload anything confidential to a free tool.', 'Your wellbeing is part of the method.'],
+  { id: 'safe-setup', title: 'A safe way to work', mins: 5, goal: 'Handle bad links, files and leaked data without causing harm.',
+    parts: [`<h2>Set up your workspace</h2>
+<ul><li>Use a separate browser profile for research, not signed in to personal accounts.</li><li>Keep your system up to date, and use a password manager with two-step sign-in.</li><li>Leave malware files alone. Studying them needs an isolated lab and training.</li></ul>
+<h2>Handle links with gloves</h2>
+<p><b>Defang</b> bad links before you write them down, so that nobody clicks them by accident:</p>
+<p><code>https://bad-site.example</code> becomes <code>hxxps://bad-site[.]example</code></p>
+<h2>Look up, don’t upload</h2>
+<p>Many free tools show what you give them to other users. Ask for the <b>hash</b> of a file, its digital fingerprint, instead of uploading the file. Before you scan a link, check it for private codes or email addresses.</p>
+<h2>Keep good notes</h2>
+<p>For each finding write down <b>what</b> you saw, <b>where</b>, <b>when</b> (with the time zone) and <b>how</b> you found it, and take a screenshot. Hide passwords and personal data in your screenshots.</p>`, { ex: 'safe-setup' }],
+    take: ['Defang links.', 'Look up the hash before you upload a file.', 'Your notes can leak too. Keep secrets out of them.'],
     quiz: [
-      { q: 'What does a separate browser profile do?', choices: ['Makes you anonymous online', 'Keeps research apart from your personal accounts', 'Blocks every virus'], a: 1, hint: 'It separates. It does not hide.', why: 'It prevents mix-ups. It does not hide your internet address and it is not a virus scanner.' },
-      { q: 'You have watched disturbing footage for an hour and feel tense. What is best?', choices: ['Finish quickly so that it is over', 'Take a break and talk to someone', 'Turn up the sound to notice more'], a: 1, hint: 'What would you tell a friend?', why: 'Breaks and company help. Tired, upset people also make more mistakes.' }
+      { q: 'Which one is defanged?', choices: ['https://evil.example', 'hxxps://evil[.]example', 'www.evil.example'], a: 1, hint: 'Which one can’t be clicked?', why: 'hxxps and [.] stop programs from turning it into a link.' },
+      { q: 'Why look up a hash instead of uploading the file?', choices: ['It is faster to type', 'It does not reveal the file’s content', 'It removes the virus'], a: 1, hint: 'What do other people learn from it?', why: 'The hash identifies a known file without sharing what is in it.' }
     ] },
 
-  { id: 'research-cycle', title: 'The research cycle and good notes', mins: 5, goal: 'Turn a vague idea into a clear question, and keep notes that others can check.',
-    parts: [`<h2>Start with a question you can answer</h2>
-<div class="pair"><div><h3>Too vague</h3><p>“What’s going on with that bridge?”</p></div><div><h3>Clear</h3><p>“Was the Ellery Bay footbridge closed on 3 March 2025, and what reason did the council give?”</p></div></div>
-<p>A clear question names a place, a time and a thing to find out. It also tells you when to stop.</p>
-<h2>Work in a loop</h2><p>Good researchers follow the same steps every time. Can you find the order?</p>`, { ex: 'cycle-order' }, `<h2>Write it down as you go</h2>
-<p>For everything you may use, note:</p>
-<ul><li><b>What</b> it is, and the full web address</li><li><b>When</b> you saw it, with the time zone</li><li><b>A saved copy</b>: a screenshot and, if you can, an archived page</li><li><b>What it says</b>, kept apart from <b>what you think</b></li></ul>
-<p>Write down dead ends too. “I looked here and found nothing” saves time and keeps you honest.</p>`, { ex: 'good-note' }, `<p class="note">Notes about people need care. Keep only what your question needs, store it safely, and delete it when you are finished.</p>`],
-    take: ['One clear question beats ten open tabs.', 'Save first, read second.', 'Keep facts and your own ideas apart.'],
+  { id: 'attack-surface', title: 'Mapping the attack surface', mins: 5, goal: 'Follow a clear method from first domain to finished list.',
+    parts: [`<h2>Everything that can be reached</h2>
+<p>A company’s <b>attack surface</b> is everything an outsider can reach: websites, login pages, mail, cloud storage, office devices, and accounts at other services.</p>
+<p>The biggest risk is often what nobody remembers: the test server from 2021, the shop that was closed, the site of a company that was bought. This is called <b>shadow IT</b> when the IT team never knew about it.</p>
+<h2>Start with one domain and grow</h2>
+<ol class="steps"><li>Main domain: <code>ferrousfoods.example</code></li><li>Subdomains: <code>shop.</code>, <code>vpn.</code>, <code>test-2021.</code></li><li>Servers behind them: IP addresses and hosting companies</li><li>Software on them, and who looks after it</li></ol>
+<p>Then check <b>ownership</b>. A name that looks right may belong to someone else, and one server may host hundreds of other companies.</p>`, { ex: 'cycle-order' }, `<h2>Your main result is a list</h2>
+<div class="scroll"><table><thead><tr><th>Name</th><th>What it is</th><th>Owner</th><th>Last checked</th></tr></thead><tbody><tr><td><code>shop.</code></td><td>Online shop</td><td>Sales</td><td>4 March</td></tr><tr><td><code>test-2021.</code></td><td>Unknown</td><td>Nobody yet</td><td>4 March</td></tr></tbody></table></div>
+<p>The row without an owner is the one to worry about.</p>`],
+    take: ['You can’t protect what you don’t know about.', 'Check who owns it before you judge it.', 'Every system needs an owner.'],
     quiz: [
-      { q: 'Which question is easiest to research well?', choices: ['Is the company bad?', 'Was the company listed in the official register on 1 May 2025?', 'What is everything about this company?'], a: 1, hint: 'Which one has a clear end?', why: 'It names a thing, a source and a date, so you will know when you have the answer.' },
-      { q: 'You searched the archive and found nothing. What do you do?', choices: ['Write that down', 'Say nothing about it', 'Keep looking for ever'], a: 0, hint: 'Someone may ask whether you looked there.', why: 'A dead end is a result. It shows what you checked and where the gaps are.' }
+      { q: 'What is an attack surface?', choices: ['The number of attacks last year', 'Everything an outsider can reach', 'The front page of a website'], a: 1, hint: 'Think of all doors and windows, not only the front door.', why: 'It includes forgotten systems and services run by others.' },
+      { q: 'You find ferrous-foods.example. What comes first?', choices: ['Add it to the list as ours', 'Check who owns it', 'Report a weak point in it'], a: 1, hint: 'Look at the hyphen.', why: 'It could belong to another company, or to a criminal. Ownership comes before everything else.' }
     ] },
 
-  { id: 'search-operators', title: 'Searching like a researcher', mins: 6, goal: 'Use search operators to find the one page you need.',
-    parts: [`<h2>Tell the search engine exactly what you mean</h2>
-<p><b>Operators</b> are small additions to a search that narrow the results. Write them with <b>no space</b> after the colon.</p>
+  { id: 'search-operators', title: 'Searching like a defender', mins: 6, goal: 'Use search operators to find what your own company shows by mistake.',
+    parts: [`<h2>Search engines see more than you think</h2>
+<p>They find old PDFs, forgotten login pages and files that nobody meant to publish. <b>Operators</b> narrow the search. Write them with <b>no space</b> after the colon.</p>
 <div class="scroll"><table><thead><tr><th>Write this</th><th>To get this</th></tr></thead><tbody>
-<tr><td><code>"harbour bridge"</code></td><td>These words, in this order</td></tr>
-<tr><td><code>site:example.com</code></td><td>Pages from one website only</td></tr>
+<tr><td><code>"internal use only"</code></td><td>These words, in this order</td></tr>
+<tr><td><code>site:example.com</code></td><td>One domain and its subdomains</td></tr>
 <tr><td><code>filetype:pdf</code></td><td>One kind of file</td></tr>
-<tr><td><code>-guitar</code></td><td>No pages with this word</td></tr>
-<tr><td><code>before:2025-01-01</code></td><td>Pages from before a date</td></tr>
-<tr><td><code>after:2024-06-01</code></td><td>Pages from after a date</td></tr></tbody></table></div>
-<p>Google lists all six on its <a href="https://support.google.com/websearch/answer/2466433" target="_blank" rel="noopener noreferrer">help page</a>. Other search engines support many of them, but not always in the same way. Search dates are estimates, so confirm the date on the page itself.</p>`, { ex: 'search-lab' }, `<h2>Three habits that help</h2>
-<ul><li><b>Think like the page.</b> What words would the author have used? A council writes “closure notice”, not “bridge shut lol”.</li><li><b>Use a second search engine.</b> Each one has different pages and a different order.</li><li><b>Go to the original.</b> If a news site quotes a report, find the report.</li></ul>
-<p class="note">Operators sometimes turn up files that were put online by mistake. If you see private data, do not open, save or share it. Tell the owner.</p>`],
-    take: ['Quotation marks, site: and minus solve most searches.', 'No space after the colon.', 'Follow the trail to the original source.'],
+<tr><td><code>-www</code></td><td>No results with this word</td></tr>
+<tr><td><code>before:2022-01-01</code></td><td>Pages from before a date</td></tr>
+<tr><td><code>after:2025-06-01</code></td><td>Pages from after a date</td></tr></tbody></table></div>
+<p>Google explains them on its <a href="https://support.google.com/websearch/answer/2466433" target="_blank" rel="noopener noreferrer">help page</a>. In security this kind of search is often called <b>Google dorking</b>.</p>`, { ex: 'search-lab' }, `<h2>When you find something</h2>
+<ul><li>Is it <b>your own</b> company? Take the file off the server first. Then ask the search engine to remove the result.</li><li>Is it <b>someone else’s</b> private file? Do not open, save or share it. Tell the owner.</li></ul>
+<p>Read job adverts and help pages too. “You will run our <em>Brand X</em> firewall” tells an attacker which flaws to study.</p>`],
+    take: ['Search your own domain regularly.', 'Quotation marks, site: and filetype: do most of the work.', 'Remove the file, not only the search result.'],
     quiz: [
-      { q: 'Which search finds PDF files from example.com about water?', choices: ['water site: example.com filetype: pdf', 'water site:example.com filetype:pdf', 'water "example.com pdf"'], a: 1, hint: 'Look at the spaces.', why: 'The operator and its value must touch. A space after the colon breaks it.' },
-      { q: 'You search for “Mercury” the planet and get cars. What helps?', choices: ['Mercury -car', 'MERCURY!!!', 'site:Mercury'], a: 0, hint: 'Remove what you do not want.', why: 'The minus sign removes pages with that word. Adding “planet” would help as well.' }
+      { q: 'Which search finds PDF files on your own domain?', choices: ['site: example.com filetype: pdf', 'site:example.com filetype:pdf', 'example.com "pdf"'], a: 1, hint: 'Look at the spaces.', why: 'The operator and its value must touch.' },
+      { q: 'A private file of yours is in the search results. What comes first?', choices: ['Take the file off the server', 'Wait for it to disappear', 'Rename the web page'], a: 0, hint: 'The search engine only points to it.', why: 'As long as the file is online, anyone with the link can open it.' }
     ] },
 
-  { id: 'checking-images', title: 'Checking images', mins: 7, goal: 'Find out where a picture came from before you believe it.',
-    parts: [`<h2>Most false images are not edited</h2>
-<p>They are real pictures with a false story: an old flood “today”, or a film scene as “news”. So the first question is not “Is it edited?” but “<b>Where was it first seen?</b>”</p>
-<h2>Reverse image search</h2>
-<p>You give a search engine a picture and it looks for copies. Try more than one, because each finds different things.</p>
-<ol class="steps"><li>Search with the whole picture.</li><li>Cut it down to one clear detail, such as a building, and search again.</li><li>Look for the <b>oldest</b> copy, and for the <b>largest</b> one. Large copies are often closer to the original.</li><li>Read the page around the old copy. Does its story match?</li></ol>
-<p>For video, take a few still frames and search for those.</p>
-<h2>Look at the picture itself</h2>
-<ul><li>Do shadows all fall the same way?</li><li>Do signs, weather and clothes fit the place and the season?</li><li>Has the picture been cropped to hide something?</li></ul>
-<h2>Pictures made by AI</h2>
-<p>Strange hands and broken text used to give AI pictures away. Newer ones often have no visible mistakes, and automatic detectors can be wrong in both directions. Ask instead: who posted it first, and does any <b>other</b> photo show the same event?</p>
-<h2>Hidden data</h2>
-<p>Photo files can contain <b>metadata</b> such as the date and camera. Most social networks remove it, and it can be changed. It is a clue, not proof. Your own photos may contain the place too, so check before you share them.</p>`, { ex: 'photo-check' }],
-    take: ['Look for the oldest copy first.', 'Real photo plus false story is the usual trick.', '“Not enough evidence” is a proper answer.'],
-    quiz: [
-      { q: 'A reverse image search finds nothing. What does that mean?', choices: ['The picture is genuine', 'The picture is fake', 'Only that this search engine found no copy'], a: 2, hint: 'Has the search engine seen every picture in the world?', why: 'No result is not proof of anything. Try a different engine, and look for other evidence.' },
-      { q: 'The metadata says “2019”. How strong is that?', choices: ['Final proof', 'A clue to check against other sources', 'Worthless'], a: 1, hint: 'Clocks can be wrong, and data can be edited.', why: 'It is useful when other evidence agrees with it, and weak when it stands alone.' }
-    ] },
-
-  { id: 'finding-places', title: 'Working out where a photo was taken', mins: 7, goal: 'Use visual clues to find the place in a public news image.',
-    parts: [`<h2>From “somewhere” to “here”</h2>
-<p>This is called <b>geolocation</b>. Newsrooms use it to test whether a video really shows the event it claims to show. Work from big clues to small ones.</p>
-<ol class="steps"><li><b>Country:</b> language, driving side, road signs, plants, sun.</li><li><b>Region:</b> mountains, coast, building style.</li><li><b>Exact spot:</b> a church tower, a bridge, the order of the shops.</li><li><b>Confirm:</b> compare with maps, satellite pictures and street photos. Try to match at least three fixed things.</li></ol>
-<p>Try to prove yourself <b>wrong</b>. If one fixed thing does not fit, such as a missing hill, start again.</p>`, { ex: 'guess-place' }, `<h2>What shadows tell you</h2>
-<p>The sun rises roughly in the east and sets roughly in the west. Shadows always point away from it. That lets you test a claimed time or direction.</p>`, { ex: 'shadow-lab' }, `<p class="note"><b>Use this on public events, not on people.</b> Do not work out where a private person lives, or where they are now, from their photos. And remember that others could do it with yours: the view from your window says a lot.</p>`],
-    take: ['Go from country to region to exact spot.', 'Match at least three fixed things.', 'Never use this on a private person’s photos.'],
-    quiz: [
-      { q: 'You think a video shows a certain square. The clock tower matches, but the real square has a river next to it and the video does not. What now?', choices: ['Close enough', 'Explain the difference or look for another place', 'Blame the camera'], a: 1, hint: 'Rivers do not move.', why: 'One fixed thing that does not fit is more important than one that does.' },
-      { q: 'Which clue is strongest?', choices: ['Green grass', 'Cloudy weather', 'A road sign with a place name'], a: 2, hint: 'Which could be found in the fewest places?', why: 'The rarer the clue, the more it tells you. Still confirm it, because signs can point to distant towns.' }
-    ] },
-
-  { id: 'checking-websites', title: 'Checking websites and domains', mins: 7, goal: 'Find out whether a website is what it says it is.',
+  { id: 'domains-and-dns', title: 'Domains, DNS and certificates', mins: 8, goal: 'Find a company’s systems by reading public records.',
     parts: [`<h2>Read the address first</h2>
-<p>The most useful check takes five seconds. Find the first single slash after <code>https://</code> and read back to the left. The last two pieces, such as <code>example.com</code>, show who controls the site. Some countries use three pieces, such as <code>example.co.uk</code>.</p>`, { ex: 'real-domain' }, `<h2>Five places to look</h2>
-<dl class="defs"><dt>Registration data (WHOIS or RDAP)</dt><dd>When the name was registered and with which company. The owner is usually hidden, and that is normal.</dd>
-<dt>DNS</dt><dd>The internet’s address book. It shows which services a domain uses for its website and its email.</dd>
-<dt>Certificate logs</dt><dd>A public list of the certificates issued for websites. It can show other names used by the same site.</dd>
-<dt>Web archives</dt><dd>Saved copies of old pages. They show what a site said last year, and whether it existed at all.</dd>
-<dt>Company registers</dt><dd>Official lists of companies. Check that the name, number and address on the site are real and match.</dd></dl>
-<p>You are looking for one thing: <b>does the story fit?</b> A “family shop since 1985” with a ten-day-old address needs explaining.</p>`, { ex: 'shop-check' }, `<p class="note">Looking up public records is fine. Testing a site for weak points without the owner’s permission is not, and it can be a crime. Think a site is a scam? Do not try to fight it. Report it to your bank, the real brand or the authorities.</p>`],
-    take: ['Read the domain from the first single slash, right to left.', 'The padlock means encrypted, not honest.', 'Look for a story that does not fit.'],
+<p>Find the first single slash after <code>https://</code> and read back to the left. The last two pieces, such as <code>example.com</code>, show who controls the site. Some countries use three, such as <code>example.co.uk</code>.</p>`, { ex: 'real-domain' }, `<h2>Registration data</h2>
+<p><b>RDAP</b>, the modern version of <b>WHOIS</b>, shows when a domain was registered and with which company. The owner’s name is usually hidden, and that is normal.</p>
+<h2>DNS: the internet’s address book</h2>
+<p>DNS tells computers where to find a name. It also tells you which services a company uses. Three kinds of record protect its email: <b>SPF</b> lists who may send for the domain, <b>DKIM</b> signs each message, and <b>DMARC</b> says what to do with mail that fails.</p>`, { ex: 'dns-lab' }, `<h2>Certificate logs</h2>
+<p>Almost every HTTPS website needs a certificate, and almost all certificates are written in <b>public logs</b>. That makes the logs one of the best ways to find forgotten subdomains and fake sites.</p>`, { ex: 'cert-log' }],
+    take: ['DNS and certificate logs are public by design.', 'Delete DNS records you no longer use.', 'Watch the logs for names that look like yours.'],
     quiz: [
-      { q: 'A site has a padlock in the browser. What does it prove?', choices: ['The shop is honest', 'The connection is encrypted', 'The police checked it'], a: 1, hint: 'Who can get a certificate?', why: 'Anyone can get a certificate for a domain they control, scammers too.' },
-      { q: 'The owner’s name is hidden in the registration data. How worried should you be?', choices: ['Not by this alone', 'Very worried', 'It proves a scam'], a: 0, hint: 'Think about privacy.', why: 'Hiding owner details is the normal setting today. Judge by the other evidence.' }
+      { q: 'Why are certificate logs useful to a defender?', choices: ['They show passwords', 'They list names that got a certificate, even forgotten ones', 'They block attackers'], a: 1, hint: 'What is written in the log?', why: 'You see your own forgotten systems, and lookalike domains made by others.' },
+      { q: 'Which DMARC rule stops the most fake email?', choices: ['p=none', 'p=reject', 'p=mail'], a: 1, hint: 'Which word says no?', why: 'p=reject asks other servers to refuse mail that fails. Check your reports first, so that you do not block your own mail.' }
     ] },
 
-  { id: 'social-media', title: 'Checking social media claims', mins: 6, goal: 'Test a viral claim without joining the pile-on.',
-    parts: [`<h2>Check the claim, then the account</h2>
-<p>You want to know whether <b>something is true</b>. You do not need to know everything about the person who posted it.</p>
-<ol class="steps"><li><b>Stop.</b> Does the post make you angry or scared? That is when people share without checking.</li><li><b>Find the first post.</b> Screenshots hide the date and the author. Look for the original.</li><li><b>Leave the page.</b> Open a new tab and see what others say about the claim. Fact-checkers call this <b>lateral reading</b>.</li><li><b>Look for someone who was there.</b> Could this account really know?</li><li><b>Check official accounts from the outside.</b> Go to the organisation’s website and follow its link to the account.</li></ol>
-<h2>Signs that an account may not be what it says</h2>
-<ul><li>A new account that already posts all day, every day</li><li>The same text on many accounts at the same time</li><li>A profile picture that belongs to someone else</li><li>A sudden change of name, topic or language</li></ul>
-<p>Each one is only a clue. Real people do odd things as well, so be slow to call anyone a bot.</p>`, { ex: 'signal-sort' }, `<p class="note"><b>Keep it about the claim.</b> Do not dig into a private person’s family, job or old posts, and do not publish their name. If you think an account is fake or harmful, use the platform’s report button.</p>`],
-    take: ['Strong feelings are a signal to slow down.', 'Leave the page to check the page.', 'Popularity is not evidence.'],
+  { id: 'exposed-services', title: 'Exposed services and known flaws', mins: 7, goal: 'Judge what should not be public, and what to fix first.',
+    parts: [`<h2>Search engines for devices</h2>
+<p><b>Shodan</b> and <b>Censys</b> scan the whole internet and store what they find. You search their records, so you do not scan anything yourself. They show open <b>ports</b> (numbered doors on a server), the software behind them, and when it was last seen.</p>
+<p>Start with your own IP addresses. Remember that the data can be days or weeks old.</p>`, { ex: 'public-or-not' }, `<h2>Is there a known flaw?</h2>
+<p>Public flaws get a number called a <b>CVE</b>, such as CVE-year-number. There are far too many to fix at once, so ask:</p>
+<dl class="defs"><dt>Is it being attacked now?</dt><dd>The <b>KEV</b> catalog from the US agency CISA lists flaws that are known to be used in attacks.</dd>
+<dt>Is it likely to be attacked soon?</dt><dd><b>EPSS</b> gives each flaw a probability for the next 30 days.</dd>
+<dt>How bad could it be?</dt><dd><b>CVSS</b> gives a severity score from 0 to 10. High does not always mean urgent.</dd>
+<dt>Does it matter here?</dt><dd>What does this system hold, and who can reach it?</dd></dl>`, { ex: 'fix-first' }, `<p class="note">Do not try out a flaw to “prove” it, unless your written scope says so. A version number and a clear note are enough for the owner to check.</p>`],
+    take: ['If the public does not need it, close it.', 'Fix flaws that are under attack first.', 'An old version number is a clue, not proof.'],
     quiz: [
-      { q: 'What is lateral reading?', choices: ['Reading the whole page slowly', 'Opening new tabs to see what others say about a source', 'Reading the comments'], a: 1, hint: 'You move sideways, away from the page.', why: 'A page can say anything about itself. Independent sources tell you more.' },
-      { q: 'How do you best confirm that an account belongs to a city council?', choices: ['It has the logo', 'It has many followers', 'The council’s website links to it'], a: 2, hint: 'Which one can a stranger not fake easily?', why: 'Logos can be copied and followers can be bought. A link from the official site is much harder to fake.' }
+      { q: 'What does the KEV catalog tell you?', choices: ['Which flaws are being used in attacks', 'Which companies were hacked', 'Which passwords leaked'], a: 0, hint: 'K stands for known, E for exploited.', why: 'It stands for Known Exploited Vulnerabilities, and it is a good place to start.' },
+      { q: 'Shodan shows an open database, last seen three weeks ago. What do you say?', choices: ['The database is open today', 'It was reachable three weeks ago and needs checking now', 'Shodan is wrong'], a: 1, hint: 'How old is the information?', why: 'Give the date of the data, and ask the owner to check the present.' }
     ] },
 
-  { id: 'writing-it-up', title: 'Writing up what you found', mins: 6, goal: 'Write a short finding that is honest about its limits.',
-    parts: [`<h2>Answer first</h2>
-<p>Put the answer in the first sentence. Then show how you know it, and then say what you do not know.</p>
+  { id: 'leaks', title: 'Leaked passwords and secrets', mins: 6, goal: 'Find and close leaks without touching stolen data.',
+    parts: [`<h2>Old leaks open new doors</h2>
+<p>When a website is hacked, its passwords often end up in criminal hands. Attackers then try them everywhere. This is called <b>credential stuffing</b>, and it works because people reuse passwords.</p>
+<p><b>Have I Been Pwned</b> tells you whether an address was in a known leak. If you can prove that you control a domain, it can show you the affected addresses on it. It does not show you the passwords next to the addresses.</p>`, { ex: 'leak-choice' }, `<h2>Secrets in public code</h2>
+<p>Developers share code on sites such as GitHub. Passwords and <b>API keys</b> sometimes slip in, and bots find them within minutes. Deleting the line does not help, because old versions stay visible.</p>`, { ex: 'code-leak' }, `<h2>Other places to check</h2>
+<ul><li>Cloud storage that is set to “public”</li><li>Shared documents and boards that anyone with the link can open</li><li>Photos of the office with passwords or badges in them</li></ul>
+<p>Your own accounts matter as well. <a href="#/footprint">Check your own footprint</a> with our list.</p>`],
+    take: ['Cancel the secret first, clean up second.', 'Never test a leaked password.', 'Two-step sign-in makes most leaked passwords useless.'],
+    quiz: [
+      { q: 'A key was published by mistake and deleted after five minutes. Is it safe?', choices: ['Yes, five minutes is short', 'No, cancel it and make a new one', 'Yes, if nobody complains'], a: 1, hint: 'Who watches public code all day?', why: 'Bots copy secrets very quickly, and the old version may still be there.' },
+      { q: 'What stops credential stuffing best?', choices: ['Changing the logo', 'Different passwords plus two-step sign-in', 'A longer user name'], a: 1, hint: 'Why does one leak open many doors?', why: 'Then a password from one site is useless on the next.' }
+    ] },
+
+  { id: 'phishing-and-threats', title: 'Phishing and threat intelligence', mins: 7, goal: 'Investigate a suspicious email and use what others already know.',
+    parts: [`<h2>Take the email apart</h2>
+<ol class="steps"><li><b>Sender:</b> read the domain after the @, not the name.</li><li><b>Link:</b> hover, do not click. Does the text match the target?</li><li><b>Domain:</b> how old is it? Does it look like one of yours?</li><li><b>Reports:</b> have others seen it?</li></ol>
+<p>Services such as <b>urlscan.io</b> open a page for you and show a picture of it. <b>VirusTotal</b> asks many security scanners at once. “Nothing found” does not mean safe, because a new phishing page is unknown to everyone for the first few hours.</p>`, { ex: 'phish-check' }, `<h2>Clues that defenders share</h2>
+<p>An <b>indicator of compromise</b> (IOC) is a trace of an attack: a file hash, an IP address, a domain. Public feeds such as URLhaus and ThreatFox share them, so that one company’s bad day helps the next one.</p>
+<p>Always note the date. An IP address that was bad last month may belong to someone else today.</p>`, { ex: 'clue-life' }, `<p class="note"><b>Do not hit back.</b> Do not reply to criminals, log in to their pages or attack their servers. Report the link to the provider, the copied company and your national cyber security centre.</p>`],
+    take: ['Read the domain, not the name.', '“Nothing found” is not “safe”.', 'Methods last longer than addresses.'],
+    quiz: [
+      { q: 'VirusTotal shows 0 warnings for a link in a strange email. What does that mean?', choices: ['The link is safe', 'No scanner knows it as bad yet', 'VirusTotal is broken'], a: 1, hint: 'How old might the page be?', why: 'New phishing pages often have no warnings. Look at the other evidence.' },
+      { q: 'An email passes SPF, DKIM and DMARC. Can it still be phishing?', choices: ['Yes', 'No'], a: 0, hint: 'Criminals own domains too.', why: 'The checks prove the domain, not good intentions. A criminal can set them up for a lookalike domain.' }
+    ] },
+
+  { id: 'reporting', title: 'Reporting what you found', mins: 6, goal: 'Write a finding that gets fixed.',
+    parts: [`<h2>Four things every finding needs</h2>
+<ol class="steps"><li><b>What</b> you found, in one sentence</li><li><b>How you know,</b> with the date, so that others can check it</li><li><b>Why it matters</b> to this company</li><li><b>What to do next,</b> and who should do it</li></ol>
 <h2>Say how sure you are</h2>
-<div class="levels"><div><h3>High</h3><p>Several independent, reliable sources agree. Nothing serious speaks against it.</p></div><div><h3>Moderate</h3><p>Good evidence, but with a gap, or with some reasoning of your own.</p></div><div><h3>Low</h3><p>One weak source, or sources that disagree. Useful as a lead, not as a finding.</p></div></div>
-<p><b>Independent</b> is the key word. Ten sites that copy one post are one source.</p>`, { ex: 'confidence' }, `<h2>Choose careful words</h2>
-<ul><li>Write “the photo was posted on 3 March”, not “was taken on 3 March”, unless you know.</li><li>Write “we found no record”, not “there is no record”.</li><li>Avoid “obviously”, “definitely” and “proves”. If the evidence is strong, you do not need them.</li><li>Leave out names and details of private people unless there is a very good reason.</li></ul>`, { ex: 'write-up' }, `<h2>If you were wrong</h2><p>It happens to every researcher. Correct it quickly and openly, in the same place, and say what changed. People trust those who do.</p>`],
-    take: ['Answer, evidence, gaps: in that order.', 'Count independent sources, not copies.', 'Correct mistakes in the open.'],
+<div class="levels"><div><h3>High</h3><p>Several separate, recent checks agree.</p></div><div><h3>Moderate</h3><p>Good evidence, but with a gap or some reasoning of your own.</p></div><div><h3>Low</h3><p>One weak or old source. A lead to check, not a finding.</p></div></div>
+<p>Keep two questions apart: how <b>sure</b> are you, and how <b>serious</b> is it? A finding can be certain and harmless.</p>`, { ex: 'confidence' }, { ex: 'write-up' }, `<h2>Telling another company</h2>
+<p>If you come across a problem at another company, this is called <b>responsible</b> or <b>coordinated disclosure</b>:</p>
+<ul><li>Look for <code>/.well-known/security.txt</code> or a security contact on their site.</li><li>Write privately. Say what and where, without the secret itself.</li><li>Give them time to fix it before you talk about it.</li><li>Never demand money. That can look like blackmail, and it can be a crime.</li></ul>`],
+    take: ['Finding, evidence, impact, next step.', 'Sure and serious are two different things.', 'Report privately, and never demand money.'],
     quiz: [
-      { q: 'Which sentence is best?', choices: ['The photo definitely proves the bridge fell.', 'The photo was posted on 3 March. We could not confirm when it was taken.', 'Everyone knows the bridge fell.'], a: 1, hint: 'Which one says only what the evidence shows?', why: 'It separates what is known from what is not.' },
-      { q: 'Your finding rests on one good source and your own reasoning. Which level fits?', choices: ['High', 'Moderate', 'No level needed'], a: 1, hint: 'There is a gap in it.', why: 'Good evidence with a gap is moderate. Say what the gap is.' }
+      { q: 'Which finding is most useful?', choices: ['“Security is terrible.”', '“test-2021 is online with an old login page (seen 4 March). Nobody owns it. Please switch it off or name an owner.”', '“We may be hacked!!”'], a: 1, hint: 'Which one can someone act on today?', why: 'It says what, when, why it matters and what to do.' },
+      { q: 'Where should you look first for a company’s security contact?', choices: ['Its security.txt file', 'A director’s private profile', 'A public forum'], a: 0, hint: 'Which one was made for this?', why: 'security.txt is a standard place for exactly this information.' }
     ] }
 ];
